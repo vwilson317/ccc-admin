@@ -320,20 +320,25 @@ export interface BarracaRegistration {
   adminNotes?: string;
 }
 
-export interface Ticket {
+export interface EventTicket {
   id: string;
-  token: string;
-  holderName: string;
-  holderEmail: string;
-  eventName: string;
-  barracaId?: string;
-  barracaName?: string;
-  eventDate: Date;
-  ticketType: 'standard' | 'vip' | 'group';
+  fullName: string;
+  cpf?: string;
+  whatsapp: string;
+  email?: string;
+  tier: 'general' | 'guest' | 'vip' | 'promoter' | 'early_bird';
+  pricePaidBrl: number;
   quantity: number;
-  status: 'pending' | 'confirmed' | 'used' | 'cancelled';
-  confirmedAt?: Date;
-  confirmedBy?: string;
+  promoCode?: string;
+  promoterId?: string;
+  paymentMethod?: 'stripe' | 'pix' | 'free';
+  paymentStatus: 'pending' | 'confirmed' | 'failed' | 'refunded';
+  stripeSessionId?: string;
+  badgeClaimed: boolean;
+  confirmationToken?: string;
+  adminToken?: string;
+  promoId?: string;
+  badgeLinkedAt?: Date;
   notes?: string;
   createdAt: Date;
   updatedAt: Date;

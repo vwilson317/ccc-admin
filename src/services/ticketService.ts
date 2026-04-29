@@ -1,31 +1,36 @@
 import { supabase } from '../lib/supabase';
-import { Ticket } from '../types';
+import { EventTicket } from '../types';
 
-const transformTicketFromDB = (row: any): Ticket => ({
+const transformFromDB = (row: any): EventTicket => ({
   id: row.id,
-  token: row.token,
-  holderName: row.holder_name,
-  holderEmail: row.holder_email,
-  eventName: row.event_name,
-  barracaId: row.barraca_id ?? undefined,
-  barracaName: row.barraca_name ?? undefined,
-  eventDate: new Date(row.event_date),
-  ticketType: row.ticket_type as Ticket['ticketType'],
+  fullName: row.full_name,
+  cpf: row.cpf ?? undefined,
+  whatsapp: row.whatsapp,
+  email: row.email ?? undefined,
+  tier: row.tier,
+  pricePaidBrl: row.price_paid_brl,
   quantity: row.quantity,
-  status: row.status as Ticket['status'],
-  confirmedAt: row.confirmed_at ? new Date(row.confirmed_at) : undefined,
-  confirmedBy: row.confirmed_by ?? undefined,
+  promoCode: row.promo_code ?? undefined,
+  promoterId: row.promoter_id ?? undefined,
+  paymentMethod: row.payment_method ?? undefined,
+  paymentStatus: row.payment_status,
+  stripeSessionId: row.stripe_session_id ?? undefined,
+  badgeClaimed: row.badge_claimed,
+  confirmationToken: row.confirmation_token ?? undefined,
+  adminToken: row.admin_token ?? undefined,
+  promoId: row.promo_id ?? undefined,
+  badgeLinkedAt: row.badge_linked_at ? new Date(row.badge_linked_at) : undefined,
   notes: row.notes ?? undefined,
   createdAt: new Date(row.created_at),
   updatedAt: new Date(row.updated_at),
 });
 
 export class TicketService {
-  static async getByToken(token: string): Promise<Ticket | null> {
+  static async getByAdminToken(token: string): Promise<EventTicket | null> {
     const { data, error } = await supabase
-      .from('tickets')
+      .from('event_tickets')
       .select('*')
-      .eq('token', token)
+      .eq('admin_token', token)
       .single();
 
     if (error) {
@@ -33,16 +38,14 @@ export class TicketService {
       throw new Error(`Failed to fetch ticket: ${error.message}`);
     }
 
-    return transformTicketFromDB(data);
+    return transformFromDB(data);
   }
 
-  static async confirm(id: string, confirmedBy: string = 'admin'): Promise<Ticket> {
+  static async confirmPayment(id: string): Promise<EventTicket> {
     const { data, error } = await supabase
-      .from('tickets')
+      .from('event_tickets')
       .update({
-        status: 'confirmed',
-        confirmed_at: new Date().toISOString(),
-        confirmed_by: confirmedBy,
+        payment_status: 'confirmed',
         updated_at: new Date().toISOString(),
       })
       .eq('id', id)
@@ -50,38 +53,34 @@ export class TicketService {
       .single();
 
     if (error) throw new Error(`Failed to confirm ticket: ${error.message}`);
-
-    return transformTicketFromDB(data);
+    return transformFromDB(data);
   }
 
-  static async markUsed(id: string, confirmedBy: string = 'admin'): Promise<Ticket> {
+  static async claimBadge(id: string): Promise<EventTicket> {
     const { data, error } = await supabase
-      .from('tickets')
+      .from('event_tickets')
       .update({
-        status: 'used',
-        confirmed_at: new Date().toISOString(),
-        confirmed_by: confirmedBy,
+        badge_claimed: true,
+        badge_linked_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       })
       .eq('id', id)
       .select()
       .single();
 
-    if (error) throw new Error(`Failed to mark ticket as used: ${error.message}`);
-
-    return transformTicketFromDB(data);
+    if (error) throw new Error(`Failed to claim badge: ${error.message}`);
+    return transformFromDB(data);
   }
 
-  static async updateNotes(id: string, notes: string): Promise<Ticket> {
+  static async updateNotes(id: string, notes: string): Promise<EventTicket> {
     const { data, error } = await supabase
-      .from('tickets')
+      .from('event_tickets')
       .update({ notes, updated_at: new Date().toISOString() })
       .eq('id', id)
       .select()
       .single();
 
-    if (error) throw new Error(`Failed to update ticket notes: ${error.message}`);
-
-    return transformTicketFromDB(data);
+    if (error) throw new Error(`Failed to update notes: ${error.message}`);
+    return transformFromDB(data);
   }
 }

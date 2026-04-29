@@ -56,22 +56,6 @@ export class TicketService {
     return transformFromDB(data);
   }
 
-  static async claimBadge(id: string): Promise<EventTicket> {
-    const { data, error } = await supabase
-      .from('event_tickets')
-      .update({
-        badge_claimed: true,
-        badge_linked_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', id)
-      .select()
-      .single();
-
-    if (error) throw new Error(`Failed to claim badge: ${error.message}`);
-    return transformFromDB(data);
-  }
-
   static async updateNotes(id: string, notes: string): Promise<EventTicket> {
     const { data, error } = await supabase
       .from('event_tickets')

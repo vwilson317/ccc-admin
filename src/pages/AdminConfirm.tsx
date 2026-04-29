@@ -57,6 +57,7 @@ const AdminConfirm: React.FC = () => {
   const [notes, setNotes] = useState('');
   const [savingNotes, setSavingNotes] = useState(false);
 
+
   useEffect(() => {
     if (!token) {
       setLoading(false);
@@ -95,21 +96,6 @@ const AdminConfirm: React.FC = () => {
     } catch (err) {
       console.error('Error confirming payment:', err);
       toast.error('Failed to confirm payment');
-    } finally {
-      setUpdating(false);
-    }
-  };
-
-  const handleClaimBadge = async () => {
-    if (!ticket) return;
-    try {
-      setUpdating(true);
-      const updated = await TicketService.claimBadge(ticket.id);
-      setTicket(updated);
-      toast.success('Badge claimed / checked in');
-    } catch (err) {
-      console.error('Error claiming badge:', err);
-      toast.error('Failed to claim badge');
     } finally {
       setUpdating(false);
     }
@@ -321,21 +307,10 @@ const AdminConfirm: React.FC = () => {
             </button>
           )}
 
-          {ticket.paymentStatus === 'confirmed' && !ticket.badgeClaimed && (
-            <button
-              onClick={handleClaimBadge}
-              disabled={updating}
-              className="w-full flex items-center justify-center space-x-2 bg-blue-500 text-white px-4 py-3 rounded-lg hover:bg-blue-600 disabled:opacity-50 transition-colors font-medium"
-            >
-              <Award className="h-5 w-5" />
-              <span>Check In &amp; Claim Badge</span>
-            </button>
-          )}
-
-          {ticket.paymentStatus === 'confirmed' && ticket.badgeClaimed && (
-            <div className="flex items-center space-x-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-              <CheckCircle className="h-5 w-5 text-blue-500 flex-shrink-0" />
-              <p className="text-blue-800 font-medium text-sm">Already checked in and badge claimed.</p>
+          {ticket.paymentStatus === 'confirmed' && (
+            <div className="flex items-center space-x-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+              <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0" />
+              <p className="text-green-800 font-medium text-sm">Payment confirmed.</p>
             </div>
           )}
 

@@ -320,6 +320,30 @@ export interface BarracaRegistration {
   adminNotes?: string;
 }
 
+export interface EventTicket {
+  id: string;
+  fullName: string;
+  cpf?: string;
+  whatsapp: string;
+  email?: string;
+  tier: 'general' | 'guest' | 'vip' | 'promoter' | 'early_bird';
+  pricePaidBrl: number;
+  quantity: number;
+  promoCode?: string;
+  promoterId?: string;
+  paymentMethod?: 'stripe' | 'pix' | 'free';
+  paymentStatus: 'pending' | 'confirmed' | 'failed' | 'refunded';
+  stripeSessionId?: string;
+  badgeClaimed: boolean;
+  confirmationToken?: string;
+  adminToken?: string;
+  promoId?: string;
+  badgeLinkedAt?: Date;
+  notes?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface AppContextType {
   barracas: Barraca[];
   filteredBarracas: Barraca[];

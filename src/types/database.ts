@@ -264,6 +264,169 @@ export interface Database {
           expires_at?: string
         }
       }
+      event_tickets: {
+        Row: {
+          id: string
+          full_name: string
+          cpf: string | null
+          whatsapp: string
+          email: string | null
+          tier: 'general' | 'guest' | 'vip' | 'promoter' | 'early_bird'
+          price_paid_brl: number
+          quantity: number
+          promo_code: string | null
+          promoter_id: string | null
+          payment_method: 'stripe' | 'pix' | 'free' | null
+          payment_status: 'pending' | 'confirmed' | 'failed' | 'refunded'
+          stripe_session_id: string | null
+          badge_claimed: boolean
+          confirmation_token: string | null
+          admin_token: string | null
+          promo_id: string | null
+          badge_linked_at: string | null
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          full_name: string
+          cpf?: string | null
+          whatsapp: string
+          email?: string | null
+          tier: 'general' | 'guest' | 'vip' | 'promoter' | 'early_bird'
+          price_paid_brl?: number
+          quantity?: number
+          promo_code?: string | null
+          promoter_id?: string | null
+          payment_method?: 'stripe' | 'pix' | 'free' | null
+          payment_status?: 'pending' | 'confirmed' | 'failed' | 'refunded'
+          stripe_session_id?: string | null
+          badge_claimed?: boolean
+          confirmation_token?: string | null
+          admin_token?: string | null
+          promo_id?: string | null
+          badge_linked_at?: string | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          full_name?: string
+          cpf?: string | null
+          whatsapp?: string
+          email?: string | null
+          tier?: 'general' | 'guest' | 'vip' | 'promoter' | 'early_bird'
+          price_paid_brl?: number
+          quantity?: number
+          promo_code?: string | null
+          promoter_id?: string | null
+          payment_method?: 'stripe' | 'pix' | 'free' | null
+          payment_status?: 'pending' | 'confirmed' | 'failed' | 'refunded'
+          stripe_session_id?: string | null
+          badge_claimed?: boolean
+          confirmation_token?: string | null
+          admin_token?: string | null
+          promo_id?: string | null
+          badge_linked_at?: string | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      event_promoters: {
+        Row: {
+          id: string
+          name: string
+          code: string
+          commission_rate_brl: number
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          code: string
+          commission_rate_brl?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          code?: string
+          commission_rate_brl?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      event_promo_codes: {
+        Row: {
+          code: string
+          type: 'guest' | 'vip' | 'early_bird'
+          is_active: boolean
+          max_uses: number | null
+          used_count: number
+          created_at: string
+          price_brl: number | null
+        }
+        Insert: {
+          code: string
+          type: 'guest' | 'vip' | 'early_bird'
+          is_active?: boolean
+          max_uses?: number | null
+          used_count?: number
+          created_at?: string
+          price_brl?: number | null
+        }
+        Update: {
+          code?: string
+          type?: 'guest' | 'vip' | 'early_bird'
+          is_active?: boolean
+          max_uses?: number | null
+          used_count?: number
+          created_at?: string
+          price_brl?: number | null
+        }
+      }
+      event_config: {
+        Row: {
+          key: string
+          value: string
+          updated_at: string
+        }
+        Insert: {
+          key: string
+          value: string
+          updated_at?: string
+        }
+        Update: {
+          key?: string
+          value?: string
+          updated_at?: string
+        }
+      }
+      barraca_promos: {
+        Row: {
+          id: string
+          active: boolean
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          active?: boolean
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          active?: boolean
+          updated_at?: string
+        }
+      }
     }
     Views: {
       [_ in never]: never

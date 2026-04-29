@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Lock, Plus, Edit2, Trash2, Eye, EyeOff, Users, Mail, BarChart3, Power, Settings, MessageSquare, Copy, Check, ChevronLeft, ChevronRight, Phone, Database } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
@@ -16,6 +17,8 @@ import InstagramMigration from '../components/InstagramMigration';
 
 const Admin: React.FC = () => {
   const { t } = useTranslation();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { 
     isAdmin, 
     isSpecialAdmin,
@@ -176,6 +179,10 @@ const Admin: React.FC = () => {
     try {
       await adminLogin(email, password);
       trackAdminLogin('success');
+      const redirect = searchParams.get('redirect');
+      if (redirect) {
+        navigate(redirect, { replace: true });
+      }
     } catch (error) {
       trackAdminLogin('failed');
       setLoginError('Login failed. Please try again.');

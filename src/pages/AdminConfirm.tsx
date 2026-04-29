@@ -9,7 +9,6 @@ import {
   Mail,
   CreditCard,
   ArrowLeft,
-  AlertTriangle,
   Award,
   Hash,
 } from 'lucide-react';
@@ -117,21 +116,9 @@ const AdminConfirm: React.FC = () => {
   };
 
   if (!isAdmin && !isSpecialAdmin) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center pt-16">
-        <div className="text-center max-w-md px-4">
-          <AlertTriangle className="h-12 w-12 text-yellow-500 mx-auto" />
-          <h2 className="mt-4 text-xl font-semibold text-gray-900">Admin Access Required</h2>
-          <p className="mt-2 text-gray-600">You must be logged in as an admin to confirm tickets.</p>
-          <button
-            onClick={() => navigate('/admin')}
-            className="mt-4 px-4 py-2 bg-beach-500 text-white rounded-lg hover:bg-beach-600"
-          >
-            Go to Admin Login
-          </button>
-        </div>
-      </div>
-    );
+    const returnUrl = `/admin-confirm?token=${encodeURIComponent(token ?? '')}`;
+    navigate(`/admin?redirect=${encodeURIComponent(returnUrl)}`, { replace: true });
+    return null;
   }
 
   if (loading) {

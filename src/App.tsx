@@ -4,6 +4,7 @@ import Admin from "./pages/Admin";
 import RegistrationDetail from "./pages/RegistrationDetail";
 import BarracasGrid from "./pages/BarracasGrid";
 import BarracaDetail from "./pages/BarracaDetail";
+import AdminConfirm from "./pages/AdminConfirm";
 import AppHeader from "./components/AppHeader";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/barracas" element={<BarracasGrid />} />
         <Route path="/barracas/new" element={<BarracaDetail />} />
         <Route path="/barracas/:id" element={<BarracaDetail />} />
+        <Route path="/admin-confirm" element={<AdminConfirm />} />
       </Routes>
     </div>
   );

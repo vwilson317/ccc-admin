@@ -264,6 +264,62 @@ export interface Database {
           expires_at?: string
         }
       }
+      tickets: {
+        Row: {
+          id: string
+          token: string
+          holder_name: string
+          holder_email: string
+          event_name: string
+          barraca_id: string | null
+          barraca_name: string | null
+          event_date: string
+          ticket_type: string
+          quantity: number
+          status: string
+          confirmed_at: string | null
+          confirmed_by: string | null
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          token?: string
+          holder_name: string
+          holder_email: string
+          event_name: string
+          barraca_id?: string | null
+          barraca_name?: string | null
+          event_date: string
+          ticket_type?: string
+          quantity?: number
+          status?: string
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          token?: string
+          holder_name?: string
+          holder_email?: string
+          event_name?: string
+          barraca_id?: string | null
+          barraca_name?: string | null
+          event_date?: string
+          ticket_type?: string
+          quantity?: number
+          status?: string
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
     }
     Views: {
       [_ in never]: never

@@ -320,6 +320,25 @@ export interface BarracaRegistration {
   adminNotes?: string;
 }
 
+export interface Ticket {
+  id: string;
+  token: string;
+  holderName: string;
+  holderEmail: string;
+  eventName: string;
+  barracaId?: string;
+  barracaName?: string;
+  eventDate: Date;
+  ticketType: 'standard' | 'vip' | 'group';
+  quantity: number;
+  status: 'pending' | 'confirmed' | 'used' | 'cancelled';
+  confirmedAt?: Date;
+  confirmedBy?: string;
+  notes?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface AppContextType {
   barracas: Barraca[];
   filteredBarracas: Barraca[];
